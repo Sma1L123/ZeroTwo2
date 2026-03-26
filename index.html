@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darling in the Franxx Fan Site</title>
+<meta name="description" content="Фан-сайт по аниме Darling in the Franxx с картинкой Zero Two, видеоклипом и галереей персонажей.">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    color: #ff4f7a;
+    overflow-x: hidden;
+    background: url('parallax-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+h1, h2, p, a {
+    color: #ff4f7a;
+}
+
+header {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+h1 {
+    font-size: 3em;
+    text-shadow: 0 0 20px #ff2e63;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 30px;
+    margin: 20px 0;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(255, 46, 99, 0.6);
+}
+
+.gallery {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:30px;
+    padding:50px 20px;
+    background:rgba(0,0,0,0.6);
+}
+
+.gallery a img {
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:3px solid #ff2e63;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery a img:hover {
+    transform:scale(1.2);
+    box-shadow:0 0 20px #ff2e63;
+}
+
+footer {
+    text-align:center;
+    padding:40px;
+    opacity:0.9;
+}
+
+.telegram-btn {
+    font-size:50px;
+    color:#0088cc;
+    transition: color 0.3s;
+}
+.telegram-btn:hover {
+    color:#00aaff;
+}
+
+label {
+    color: #ff4f7a;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Darling in the Franxx Fan Site</h1>
+    <p>Фан-сайт с картинкой Zero Two, видеоклипом и галереей персонажей</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>About</h2>
+        <p>Это фан-сайт по аниме Darling in the Franxx. Погрузитесь в атмосферу будущего и познакомьтесь с персонажами.</p>
+    </div>
+
+    <div class="card">
+        <h2>Моя любимая Zero Two</h2>
+        <img src="zero-two.jpg" alt="Zero Two" style="width:100%; border-radius:15px;">
+
+        <!-- Видео с регулятором громкости -->
+        <div style="display:flex; align-items:center; gap:15px; margin-top:15px;">
+            <video id="myVideo" width="100%" autoplay loop playsinline muted style="border-radius:15px;">
+                <source src="video.mp4" type="video/mp4">
+                Ваш браузер не поддерживает видео.
+            </video>
+
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <label for="volumeSlider" style="writing-mode: vertical-rl; transform: rotate(180deg);">Громкость</label>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0" style="height:150px; transform: rotate(-90deg);">
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Галерея персонажей</h2>
+        <div class="gallery">
+            <a href="zero-two.html"><img src="zero-two.jpg" alt="Zero Two"></a>
+            <a href="hiro.html"><img src="hiro.jpg" alt="Hiro"></a>
+            <a href="ichigo.html"><img src="ichigo.jpg" alt="Ichigo"></a>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Darling in the Franxx Fan Site</p>
+    <a href="https://t.me/+YSHb4pYI__I5NDMy" target="_blank" class="telegram-btn"><i class="fab fa-telegram"></i></a>
+</footer>
+
+<script>
+// Ползунок громкости
+const video = document.getElementById('myVideo');
+const volumeSlider = document.getElementById('volumeSlider');
+video.muted = true;
+
+volumeSlider.addEventListener('input', () => {
+    video.muted = false;
+    video.volume = volumeSlider.value;
+});
+</script>
+
+</body>
+</html>
